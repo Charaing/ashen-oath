@@ -16,7 +16,7 @@ button{font-family:inherit}
 
 /* HUD */
 #hud{position:fixed;inset:0;pointer-events:none;display:none}
-#xpbar{position:absolute;top:6px;left:6px;right:6px;height:15px;background:var(--ink);border:3px solid var(--ink);box-shadow:0 0 0 2px var(--slate)}
+#xpbar{pointer-events:auto;cursor:pointer;position:absolute;top:6px;left:6px;right:6px;height:15px;background:var(--ink);border:3px solid var(--ink);box-shadow:0 0 0 2px var(--slate)}
 #xpfill{height:100%;width:0;background:#0099db;box-shadow:inset 0 3px 0 #2ce8f5,inset 0 -3px 0 #124e89}
 #lvtxt{position:absolute;right:6px;top:-1px;font-size:11px;color:#fff;text-shadow:1px 1px 0 var(--ink)}
 #timer{position:absolute;top:30px;left:50%;transform:translateX(-50%);font-size:28px;color:#fff;text-shadow:3px 3px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink)}
@@ -115,6 +115,8 @@ button{font-family:inherit}
 .ce .n span{font-size:11px;color:var(--c);margin-left:6px}
 .ce .d{font-size:11px;color:var(--gr);line-height:1.55;margin-top:3px}
 .tabs{display:flex;gap:8px}
+#pickBody .ce{cursor:pointer}#pickBody .ce:hover{background:var(--slate)}#pickBody .ce.own{box-shadow:inset 0 0 0 2px var(--c)}#pickBody .ce.max{opacity:.4;cursor:default}
+.ce .lvb{margin-left:auto;font-size:11px;color:var(--ink);background:var(--c);padding:1px 5px;align-self:flex-start;flex:none}
 
 #chestBox img{width:144px;height:144px;animation:shake .16s steps(2) infinite}
 @keyframes shake{50%{transform:translate(4px,-2px)}}
@@ -189,6 +191,13 @@ button{font-family:inherit}
   <div class="res" id="overRes"></div>
   <div class="build" id="buildO"></div>
   <div class="lvbtns"><button class="btn pri" onclick="toChars()">다시 도전</button><button class="btn" onclick="toTitle()">타이틀로</button></div>
+</div>
+
+<div id="pickr" class="scr dim">
+  <h2 class="hd big">무기고<small>클릭해서 획득 · 보유 중이면 레벨업</small></h2>
+  <div class="tabs"><button class="btn sm" onclick="pickTab('w')">무기</button><button class="btn sm" onclick="pickTab('s')">스킬</button></div>
+  <div id="pickBody" style="width:min(1100px,94vw);max-height:62vh;overflow:auto;padding-right:6px"></div>
+  <button class="btn pri" onclick="closePicker()">돌아가기</button>
 </div>
 
 <div id="codex" class="scr dim">
@@ -1103,7 +1112,7 @@ function updateHUD(){if(!S)return;
 }
 
 /* ===================== MENUS ===================== */
-const SCREENS=['title','charsel','levelup','chest','pause','over','codex'];
+const SCREENS=['title','charsel','levelup','chest','pause','over','codex','pickr'];
 function show(id){SCREENS.forEach(s=>$(s).classList.toggle('on',s===id))}
 function toChars(){initAudio();show('charsel');$('hud').style.display='none';S=null;state='title';playSong('title')}
 function toTitle(){initAudio();S=null;state='title';$('hud').style.display='none';show('title');playSong('title')}
@@ -1162,12 +1171,29 @@ function codexTab(t){codexT=t;const list=t==='w'?WEAPONS:SKILLS;let h='';
  for(let r=0;r<6;r++){const R=RAR[r],items=list.filter(x=>x.r===r);h+=`<div class="cgroup" style="--c:${R.c}"><h4>${R.n} ${R.e} · ${items.length}</h4><div class="cgrid">`+items.map(x=>`<div class="ce" style="--c:${R.c}"><img src="${iconURL(x.g,t==='w'?x.color:x.c)}"><div><div class="n">${x.n}<span>${t==='w'?TYPEN[x.type]:'최대 '+x.max}</span></div><div class="d">${x.d}</div></div></div>`).join('')+'</div></div>'}
  $('codexBody').innerHTML=h}
 
+/* ===================== 무기고 (레벨바 5번 클릭) ===================== */
+let xpClicks=0,xpT=0,pickT='w',pickPrev='play';
+$('xpbar').addEventListener('click',()=>{const now=performance.now();if(now-xpT>1500)xpClicks=0;xpT=now;if(++xpClicks>=5){xpClicks=0;openPicker()}});
+function openPicker(){if(!S||(state!=='play'&&state!=='pause'))return;pickPrev=state;state='pick';sfx('chest');pickTab(pickT);show('pickr')}
+function pickTab(t){pickT=t;const list=t==='w'?WEAPONS:SKILLS;let h='';
+ for(let r=0;r<6;r++){const R=RAR[r],items=list.filter(x=>x.r===r);h+=`<div class="cgroup" style="--c:${R.c}"><h4>${R.n} ${R.e} · ${items.length}</h4><div class="cgrid">`+items.map(x=>{let lv='',cls='';
+  if(t==='w'){const w=S.weapons.find(w=>w.def===x);if(w){cls=w.lvl>=WMAX?'own max':'own';lv=w.lvl>=WMAX?'MAX':'Lv '+w.lvl}}
+  else{const c=S.skills[x.id]||0;if(c){cls=c>=x.max?'own max':'own';lv=c+'/'+x.max}}
+  return `<div class="ce ${cls}" style="--c:${R.c}" onclick="pickItem('${t}','${x.id}')"><img src="${iconURL(x.g,t==='w'?x.color:x.c)}"><div><div class="n">${x.n}<span>${t==='w'?TYPEN[x.type]:'최대 '+x.max}</span></div><div class="d">${x.d}</div></div>${lv?`<div class="lvb">${lv}</div>`:''}</div>`}).join('')+'</div></div>'}
+ const sc=$('pickBody').scrollTop;$('pickBody').innerHTML=h;$('pickBody').scrollTop=sc}
+function pickItem(t,id){if(state!=='pick')return;
+ if(t==='w'){const w=S.weapons.find(w=>w.def.id===id);if(w){if(w.lvl>=WMAX){sfx('deny');return}w.lvl++}else addWeapon(WM[id])}
+ else{const d=SKM[id],c=S.skills[id]||0;if(c>=d.max){sfx('deny');return}S.skills[id]=c+1;if(d.p)d.p();recompute()}
+ sfx('sel');S.hudSig='';pickTab(pickT)}
+function closePicker(){if(state!=='pick')return;state=pickPrev==='pause'?'play':pickPrev;show(null)}
+
 /* ===================== INPUT ===================== */
 addEventListener('keydown',e=>{keys[e.code]=true;initAudio();if(!songName&&state==='title')playSong('title');
  if(e.code==='KeyM'){muted=!muted;if(master)master.gain.value=muted?0:.8}
  if(e.code==='KeyN'){musicOff=!musicOff}
  if(state==='play'&&(e.code==='Escape'||e.code==='KeyP'))pauseGame();
  else if(state==='pause'&&(e.code==='Escape'||e.code==='KeyP'))resume();
+ else if(state==='pick'&&e.code==='Escape')closePicker();
  else if(state==='level'){const n=parseInt(e.key);if(n>=1&&n<=curOpts.length)chooseOpt(n-1);if(e.code==='KeyR')reroll()}
  else if(state==='chest'&&(e.code==='Enter'||e.code==='Space')&&$('chestBtn').style.visibility!=='hidden')closeChest();
  if(e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault()});

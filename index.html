@@ -132,6 +132,8 @@ button{font-family:inherit}
 
 #chlbl{position:absolute;top:64px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--lg);text-shadow:2px 2px 0 var(--ink);white-space:nowrap}
 #musHud{position:absolute;top:80px;right:12px;pointer-events:auto}
+#spdHud{position:absolute;top:108px;right:12px;pointer-events:auto;min-width:58px}
+.tgb.hot{background:var(--gold);color:var(--ink);box-shadow:inset -2px -2px 0 #d77643,inset 2px 2px 0 #fee761}
 .tgb{font-family:inherit;font-size:11px;padding:5px 9px;background:var(--slate);color:var(--sand);border:3px solid var(--ink);cursor:pointer;box-shadow:inset -2px -2px 0 var(--night),inset 2px 2px 0 var(--dg)}
 .tgb.off{background:var(--night);color:var(--dg);box-shadow:none}
 #overMsg{color:var(--gold);font-size:13px;min-height:16px;text-align:center}
@@ -201,10 +203,11 @@ button{font-family:inherit}
   <div id="timer" class="big">00:00</div>
   <div id="chlbl"></div>
   <button id="musHud" class="tgb tg-mus" onclick="setMusic(musicOff)">음악 ON</button>
+  <button id="spdHud" class="tgb" onclick="setSpd(SPD+1)" title="배속 (F)">▶ x1</button>
   <div id="topR"><div><img id="icoKill"><span id="kills">0</span></div><div><img id="icoHp"><span id="hptxt">100</span></div></div>
   <div id="bossbar"><div class="nm big"></div><div class="bar"><div class="fill"></div></div></div>
   <div id="banner" class="big"></div>
-  <div id="hint">WASD 이동 · ESC 일시정지 · M 효과음 · N 음악</div>
+  <div id="hint">WASD 이동 · ESC 일시정지 · M 효과음 · N 음악 · F 배속</div>
 </div>
 <div id="flash"></div>
 
@@ -251,7 +254,7 @@ button{font-family:inherit}
 <div id="pause" class="scr dim">
   <h2 class="hd big">일시정지<small>PAUSED</small></h2>
   <div class="build" id="buildP"></div>
-  <div class="lvbtns"><button class="tgb tg-mus" onclick="setMusic(musicOff)"></button><button class="tgb tg-sfx" onclick="setSfx(muted)"></button></div>
+  <div class="lvbtns"><button class="tgb tg-mus" onclick="setMusic(musicOff)"></button><button class="tgb tg-sfx" onclick="setSfx(muted)"></button><button class="tgb tg-spd" onclick="setSpd(SPD+1)"></button></div>
   <div class="lvbtns"><button class="btn pri" onclick="resume()">계속하기</button><button class="btn" onclick="toLobby()">로비로</button></div>
 </div>
 
@@ -641,6 +644,8 @@ const CHAPTERS=[
 ];
 const SVK='ashenOath.save.v1',SV0=()=>({gold:0,tal:{},own:[0,1,2,3],clv:[1,1,1,1],sel:0,ch:0,unl:1,best:{},music:1,sfx:1});
 let SV=(()=>{try{const o=Object.assign(SV0(),JSON.parse(localStorage.getItem(SVK)||'{}'));o.tal=o.tal||{};o.best=o.best||{};o.own=o.own||[0,1,2,3];return o}catch(e){return SV0()}})();
+let SPD=Math.min(5,Math.max(1,SV.spd||1));
+function setSpd(v){SPD=v>5?1:Math.max(1,v);SV.spd=SPD;saveSV();updToggles();if(typeof sfx==='function')sfx('sel')}
 function saveSV(){try{localStorage.setItem(SVK,JSON.stringify(SV))}catch(e){}}
 const TALENTS=[
  {id:'atk',n:'날 선 맹세',g:'sword',c:'#e43b44',max:20,base:100,d:'레벨당 피해 +4%',a:(s,l)=>s.might+=.04*l},
@@ -891,7 +896,7 @@ function recompute(){const s={...BASE};if(S.ch)S.ch.b(s);applyMeta(s);for(const 
 function newGame(ci){
  initAudio();
  const C=CHARS[ci];eid=wid=zid=0;st=null;const chi=Math.min(SV.ch,CHAPTERS.length-1);curTh=CHAPTERS[chi].th;makeBg();
- S={t:0,ch:C,ci:ci,chi:chi,chap:CHAPTERS[chi],bossKills:0,buffT:0,buffMul:1,enemies:[],projs:[],eprojs:[],parts:[],texts:[],gems:[],picks:[],zones:[],decals:[],weapons:[],skills:{},lvl:1,xp:0,xpNext:xpNeed(1),kills:0,pendingLv:0,spawnAcc:0,shake:0,evolveBonus:0,revUsed:0,shieldT:0,shieldUp:false,stormT:0,chaosT:0,mpT:0,frenzy:0,rerolls:3+(SV.tal.reroll||0),bossIdx:0,bosses:[],won:false,elitT:50,swarmT:65,dmgDealt:0,hurt:0,chestQ:0,hudSig:''};
+ S={t:0,gt:0,ch:C,ci:ci,chi:chi,chap:CHAPTERS[chi],bossKills:0,buffT:0,buffMul:1,enemies:[],projs:[],eprojs:[],parts:[],texts:[],gems:[],picks:[],zones:[],decals:[],weapons:[],skills:{},lvl:1,xp:0,xpNext:xpNeed(1),kills:0,pendingLv:0,spawnAcc:0,shake:0,evolveBonus:0,revUsed:0,shieldT:0,shieldUp:false,stormT:0,chaosT:0,mpT:0,frenzy:0,rerolls:3+(SV.tal.reroll||0),bossIdx:0,bosses:[],won:false,elitT:50,swarmT:65,dmgDealt:0,hurt:0,chestQ:0,hudSig:''};
  P={x:0,y:0,r:13,hp:100,inv:0,dx:1,dy:0,walk:0,col:C.col,moving:false,spr:heroSprite(C)};
  recompute();P.hp=st.maxHp;
  addWeapon(WM[C.w]);
@@ -951,7 +956,7 @@ function damage(e,amt,o={}){
  return d}
 function kill(e){
  if(e.dead)return;e.dead=true;S.kills++;
- const m=S.t/60;dropGem(e.x,e.y,Math.ceil(e.xp*(1+m*.1)));
+ const m=S.gt/60;dropGem(e.x,e.y,Math.ceil(e.xp*(1+m*.1)));
  burst(e.x,e.y,e.col,e.boss?60:e.elite?24:6,e.boss?500:200,e.boss?12:6,.45);
  if(e.r>14)decal(e.x,e.y,e.r*1.4);
  if(e.elite||e.boss)S.picks.push({x:e.x,y:e.y,type:'chest',t:0});
@@ -1086,7 +1091,7 @@ function drawSlamFx(z){const k=1-z.life/z.max,px=1/A,ca=Math.cos(z.a),sa=Math.si
 function fireAlso(w){const a=w.def.also;if(!a)return;const fd={...w.def,...a,dmg:w.def.dmg*(a.dmg||1),also:null,shape:a.shape||w.def.shape};const fw={def:fd,lvl:w.lvl,uid:w.uid+1000,ang:w.ang2||0};T[a.type].fire(fw,WS(w,fd));w.ang2=fw.ang}
 
 /* ===================== SPAWNING ===================== */
-function spawnEnemy(type,o={}){const D=EN[type],m=S.t/60,hm=1+m*.3+m*m*.025;
+function spawnEnemy(type,o={}){const D=EN[type],m=S.gt/60,hm=1+m*.3+m*m*.025;
  const a=o.a!=null?o.a:Math.random()*TAU,dist=o.dist||(Math.hypot(VW,VH)/2+30+Math.random()*60);
  const e={id:++eid,type,D,sh:D.sh,col:D.col,x:o.x!=null?o.x:P.x+Math.cos(a)*dist,y:o.y!=null?o.y:P.y+Math.sin(a)*dist,r:D.r,sc:1,hp:D.hp*hm*S.chap.hp,spd:D.spd*rnd(.9,1.1),dmg:D.dmg*(1+m*.07)*S.chap.dm,xp:D.xp,kx:0,ky:0,flash:0,t:Math.random(),hc:{},burnT:0,burnD:0,burnAcc:0,frz:0,slowT:0,shootT:rnd(1.5,3),face:0};
  if(o.elite){e.elite=1;e.hp*=14;e.r*=1.5;e.sc=1.5;e.dmg*=1.5;e.xp*=12;e.spd*=.95}
@@ -1098,12 +1103,12 @@ function spawnBoss(B){const a=Math.random()*TAU,dist=Math.hypot(VW,VH)/2+30;
  const bb=document.getElementById('bossbar');bb.style.display='block';bb.querySelector('.nm').textContent=B.n}
 function pickType(m){const t=[['bat',Math.max(1.5,8-m*.6)],['zombie',m<12?6:3],['skel',m>=1.5?6:0],['ghost',m>=3?5:0],['caster',m>=4.5?2.5:0],['brute',m>=6?1.5+m*.1:0],['knight',m>=8?3.5:0],['wraith',m>=10?4:0]];
  let tot=0;for(const x of t)tot+=x[1];let r=Math.random()*tot;for(const x of t){r-=x[1];if(r<=0)return x[0]}return 'bat'}
-function spawnTick(dt){const m=S.t/60;const MAXE=500;
+function spawnTick(dt){const m=S.gt/60;const MAXE=500;
  S.spawnAcc+=dt*(1.1+m*.95+m*m*.05)*S.chap.sp;const mt=m+S.chap.mo;
  while(S.spawnAcc>=1){S.spawnAcc--;if(S.enemies.length<MAXE)spawnEnemy(pickType(mt))}
  S.swarmT-=dt;if(S.swarmT<=0){S.swarmT=70;const n=Math.min(70,24+m*5|0),tp=mt>9?'wraith':mt>4?'ghost':'bat';const d=Math.hypot(VW,VH)/2+20;for(let i=0;i<n;i++)if(S.enemies.length<MAXE+60)spawnEnemy(tp,{a:i/n*TAU,dist:d});banner('포위당했다!',K.pink)}
  S.elitT-=dt;if(S.elitT<=0){S.elitT=48;const tp=mt>8?'knight':mt>5?'brute':mt>2?'skel':'zombie';spawnEnemy(tp,{elite:1})}
- const B=BOSSES[S.bossIdx];if(B&&S.t>=B.t){S.bossIdx++;spawnBoss(B)}}
+ const B=BOSSES[S.bossIdx];if(B&&S.gt>=B.t){S.bossIdx++;spawnBoss(B)}}
 
 function bossAI(e,dt,dx,dy,d,sp){const B=e.bd,rage=e.hp<e.maxHp*.5?1.35:1;let vx=dx/d*sp,vy=dy/d*sp;
  if(e.charge>0){e.charge-=dt;vx=e.cvx;vy=e.cvy;if(Math.random()<.7)part(e.x,e.y+e.r*.6,rnd(-50,50),rnd(-50,50),.5,10,K.grey)}
@@ -1118,7 +1123,7 @@ function bossAI(e,dt,dx,dy,d,sp){const B=e.bd,rage=e.hp<e.maxHp*.5?1.35:1;let vx
 const keys={};let joy=null;
 function update(dt){
  if(S.hitstop>0){S.hitstop-=dt;return}
- S.t+=dt;
+ S.t+=dt;S.gt+=dt*SPD;
  let mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),my=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);
  if(joy){const dx=joy.x-joy.ox,dy=joy.y-joy.oy,l=Math.hypot(dx,dy);if(l>8){mx=dx/Math.max(l,50);my=dy/Math.max(l,50)}}
  const ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml}
@@ -1127,7 +1132,7 @@ function update(dt){
  if(st.shieldCd>0&&!S.shieldUp){S.shieldT+=dt;if(S.shieldT>=st.shieldCd){S.shieldUp=true;S.shieldT=0}}
  if(S.frenzy>0)S.frenzy=Math.max(0,S.frenzy-dt*4);
  if(S.buffT>0)S.buffT-=dt;
- spawnTick(dt);gridBuild();
+ spawnTick(dt*SPD);gridBuild();
  // weapons
  for(const w of S.weapons){const s=WS(w),tp=T[w.def.type];
   if(tp.update){if(w.def.on){w.ct-=dt;if(w.ct<=0){w.active=!w.active;w.ct=w.active?onTime(w):offTime(w);if(w.active){w.fade=0;sfx('spinup')}}}
@@ -1548,7 +1553,7 @@ const fmt=s=>{s=Math.max(0,s|0);return String(s/60|0).padStart(2,'0')+':'+String
 $('icoKill').src=iconURL('skull',K.lgrey);$('icoHp').src=iconURL('heart',K.red);
 function updateHUD(){if(!S)return;
  $('xpfill').style.width=(S.xp/S.xpNext*100).toFixed(1)+'%';$('lvtxt').textContent='LV '+S.lvl;
- $('timer').textContent=fmt(S.t);$('kills').textContent=S.kills.toLocaleString();$('hptxt').textContent=Math.ceil(P.hp)+'/'+Math.round(st.maxHp);
+ $('timer').textContent=fmt(S.gt);$('spdHud').textContent='▶ x'+SPD;$('kills').textContent=S.kills.toLocaleString();$('hptxt').textContent=Math.ceil(P.hp)+'/'+Math.round(st.maxHp);
  const sig=S.weapons.map(w=>w.def.id+w.lvl).join()+'|'+Object.entries(S.skills).join()+maxW();
  if(sig!==S.hudSig){S.hudSig=sig;let h='';for(const w of S.weapons){const R=RAR[w.def.r];h+=`<div class="slot" style="--c:${R.c}"><img src="${iconURL(w.def.g,w.def.color)}"><i></i><b>${w.lvl>=WMAX?'M':w.lvl}</b></div>`}for(let i=S.weapons.length;i<maxW();i++)h+='<div class="slot empty"></div>';$('wslots').innerHTML=h;
   let k='';for(const id in S.skills){const d=SKM[id],R=RAR[d.r];k+=`<div class="slot sk" style="--c:${R.c}"><img src="${iconURL(d.g,d.c)}"><b>${S.skills[id]}</b></div>`}$('sslots').innerHTML=k}
@@ -1567,7 +1572,7 @@ document.querySelectorAll('.pv').forEach(el=>el.appendChild(heroCanvas(CHARS[+el
 $('feat').innerHTML=`<span class="tagp" style="--c:${K.sand}">무기 ${WEAPONS.length}종</span><span class="tagp" style="--c:${K.sand}">스킬 ${SKILLS.length}종</span>`+RAR.map(r=>`<span class="tagp" style="--c:${r.c}">${r.n}</span>`).join('');
 $('chestBox').innerHTML=`<img src="${iconURL('chest',K.brown)}">`;
 
-function rollRarity(boost){const L=st.luck+S.t/900+(boost||0);let tot=0;const ws=RAR.map((r,i)=>{const w=r.w*Math.pow(L,i*.9);tot+=w;return w});let x=Math.random()*tot;for(let i=0;i<ws.length;i++){x-=ws[i];if(x<=0)return i}return 0}
+function rollRarity(boost){const L=st.luck+S.gt/900+(boost||0);let tot=0;const ws=RAR.map((r,i)=>{const w=r.w*Math.pow(L,i*.9);tot+=w;return w});let x=Math.random()*tot;for(let i=0;i<ws.length;i++){x-=ws[i];if(x<=0)return i}return 0}
 function genOptions(n,boost){const c=[];
  S.weapons.forEach(w=>{if(w.lvl<WMAX)c.push({k:'up',w,r:w.def.r})});
  if(S.weapons.length<maxW())WEAPONS.forEach(d=>{if(!S.weapons.some(w=>w.def===d))c.push({k:'new',d,r:d.r})});
@@ -1609,9 +1614,9 @@ function pauseGame(){if(state!=='play')return;state='pause';$('buildP').innerHTM
 function resume(){if(state!=='pause')return;state='play';show(null)}
 function gameOver(win){if(state==='over')return;state='over';playSong('');jingle(win);
  $('overT').textContent=win?'새벽이 밝았다':'쓰러졌다';$('overT').style.cssText=win?`color:${K.gold};text-shadow:4px 4px 0 ${K.rust},8px 8px 0 ${INK}`:`color:${K.red};text-shadow:4px 4px 0 ${K.ddbrown},8px 8px 0 ${INK}`;
- $('overRes').innerHTML=[['생존 시간',fmt(S.t)],['레벨',S.lvl],['처치',S.kills.toLocaleString()],['총 피해',fmtN(S.dmgDealt)]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('');
- const gt=SV.tal.gold||0,gold=Math.round((S.kills*.35+S.t*.6+S.bossKills*120+(win?800:0))*S.chap.gold*(1+.08*gt));SV.gold+=gold;
- let msg='';if(S.t>(SV.best[S.chi]||0)){SV.best[S.chi]=S.t;msg='최고 기록 갱신! '}
+ $('overRes').innerHTML=[['생존 시간',fmt(S.gt)],['레벨',S.lvl],['처치',S.kills.toLocaleString()],['총 피해',fmtN(S.dmgDealt)]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('');
+ const gt=SV.tal.gold||0,gold=Math.round((S.kills*.35+S.gt*.6+S.bossKills*120+(win?800:0))*S.chap.gold*(1+.08*gt));SV.gold+=gold;
+ let msg='';if(S.gt>(SV.best[S.chi]||0)){SV.best[S.chi]=S.gt;msg='최고 기록 갱신! '}
  if(win&&S.chi+1>=SV.unl&&S.chi+1<CHAPTERS.length){SV.unl=S.chi+2;SV.ch=S.chi+1;msg+=`CHAPTER ${S.chi+2} «${CHAPTERS[S.chi+1].n}» 해금!`}else if(win&&S.chi+1>=CHAPTERS.length)msg+='모든 챕터를 정복했다!';
  saveSV();$('overMsg').textContent=msg;
  $('overRes').insertAdjacentHTML('beforeend',`<div class="gold"><b>+${gold.toLocaleString()}</b><span>획득 골드</span></div>`);
@@ -1626,7 +1631,7 @@ function codexTab(t){codexT=t;const list=t==='w'?WEAPONS:SKILLS;let h='';
 
 /* ===================== 로비 ===================== */
 let lbT='battle';const coinURL=iconURL('coin',K.gold);
-function updToggles(){document.querySelectorAll('.tg-mus').forEach(b=>{b.textContent='음악 '+(musicOff?'OFF':'ON');b.classList.toggle('off',musicOff)});document.querySelectorAll('.tg-sfx').forEach(b=>{b.textContent='효과음 '+(muted?'OFF':'ON');b.classList.toggle('off',muted)})}
+function updToggles(){document.querySelectorAll('.tg-spd').forEach(b=>{b.textContent='배속 x'+SPD;b.classList.toggle('hot',SPD>1)});const sh=document.getElementById('spdHud');if(sh){sh.textContent='▶ x'+SPD;sh.classList.toggle('hot',SPD>1)}document.querySelectorAll('.tg-mus').forEach(b=>{b.textContent='음악 '+(musicOff?'OFF':'ON');b.classList.toggle('off',musicOff)});document.querySelectorAll('.tg-sfx').forEach(b=>{b.textContent='효과음 '+(muted?'OFF':'ON');b.classList.toggle('off',muted)})}
 function setMusic(on){initAudio();musicOff=!on;SV.music=on?1:0;saveSV();if(musG)musG.gain.value=on?.3:0;updToggles()}
 function setSfx(on){initAudio();muted=!on;SV.sfx=on?1:0;saveSV();updToggles();if(on)sfx('sel')}
 function toLobby(){initAudio();S=null;state='title';$('hud').style.display='none';curTh=CHAPTERS[SV.ch].th;makeBg();show('lobby');lobbyTab(lbT);updToggles();playSong('title')}
@@ -1678,6 +1683,7 @@ function closePicker(){if(state!=='pick')return;state=pickPrev==='pause'?'play':
 addEventListener('keydown',e=>{keys[e.code]=true;initAudio();if(!songName&&state==='title')playSong('title');
  if(e.code==='KeyM')setSfx(muted);
  if(e.code==='KeyN')setMusic(musicOff);
+ if(e.code==='KeyF'&&S)setSpd(SPD+1);
  if(state==='play'&&(e.code==='Escape'||e.code==='KeyP'))pauseGame();
  else if(state==='pause'&&(e.code==='Escape'||e.code==='KeyP'))resume();
  else if(state==='pick'&&e.code==='Escape')closePicker();

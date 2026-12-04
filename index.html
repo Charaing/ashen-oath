@@ -448,8 +448,8 @@ const WEAPONS=[
 {id:'hole',n:'블랙홀 수류탄',g:'hole',r:3,type:'hole',dmg:75,cd:4.2,size:150,life:1.8,color:K.plum,d:'적을 빨아들인 뒤 붕괴한다.'},
 {id:'qinggang',n:'청강검',g:'sword',r:3,type:'thrust',dmg:58,cd:1.15,count:2,size:220,width:10,spread:.25,kb:180,color:K.cyan,d:'조운이 장판에서 휘두른 명검. 쇠도 진흙처럼 벤다.'},
 {id:'yitian',n:'의천검',g:'sword',r:3,type:'slash',dmg:55,cd:1.8,count:1,size:145,arc:TAU,kb:200,color:K.blue,d:'조조의 보검. 주위를 한 바퀴 베어낸다.'},
-{id:'apollo',n:'아폴론의 황금 활',g:'bow',r:3,type:'shot',dmg:40,cd:1.0,count:3,size:6,speed:760,life:1.1,pierce:3,spread:.18,burn:.4,color:K.gold,shape:'arrow',d:'태양신의 화살 3발. 맞은 적을 태운다.'},
-{id:'heph',n:'헤파이스토스의 망치',g:'hammer',r:3,type:'nova',dmg:72,cd:2.4,size:175,burn:.6,kb:300,color:K.orange,d:'대장장이 신의 일격. 불꽃 충격파가 퍼진다.'},
+{id:'apollo',n:'아폴론의 황금 활',g:'bow',r:3,type:'shot',dmg:40,cd:1.0,count:3,size:6,speed:760,life:1.1,pierce:3,spread:.18,burn:.25,color:K.gold,shape:'arrow',d:'태양신의 화살 3발. 맞은 적을 태운다.'},
+{id:'heph',n:'헤파이스토스의 망치',g:'hammer',r:3,type:'nova',dmg:60,cd:2.9,size:160,burn:.3,kb:300,color:K.orange,d:'대장장이 신의 일격. 불꽃 충격파가 퍼진다.'},
 {id:'wind',n:'동남풍',g:'tornado',r:3,type:'shot',dmg:18,cd:1.6,count:2,size:22,speed:160,life:3,pierce:999,spread:.7,kb:80,color:K.lgrey,shape:'tornado',d:'제갈량이 부른 바람. 회오리가 적을 휩쓴다.'},
 // ── 전설 ──
 {id:'sun',n:'태양의 창',g:'sun',r:4,type:'beam',dmg:46,count:2,size:380,width:16,rot:1.25,burn:.35,color:K.gold,on:3,off:6,d:'두 줄기 태양광이 불태운다. <b>3초 조사 / 6초 충전</b>.'},
@@ -502,11 +502,11 @@ const SKILLS=[
 {id:'hp',n:'체력 단련',g:'heart',c:K.red,r:0,max:5,d:'최대 체력 <b>+20</b>',a:s=>s.maxHp+=20},
 {id:'spd',n:'날렵한 발놀림',g:'boot',c:K.tan,r:0,max:5,d:'이동 속도 <b>+8%</b>',a:s=>s.speed*=1.08},
 {id:'mgt',n:'근력 강화',g:'fist',c:K.peach,r:0,max:5,d:'모든 피해 <b>+8%</b>',a:s=>s.might+=.08},
-{id:'cd',n:'집중',g:'hourglass',c:K.sand,r:0,max:5,d:'쿨다운 <b>-5%</b>',a:s=>s.cdr+=.05},
+{id:'cd',n:'집중',g:'hourglass',c:K.sand,r:0,max:5,d:'쿨다운 <b>-3%</b>',a:s=>s.cdr+=.03},
 {id:'mag',n:'자석 반지',g:'magnet',c:K.red,r:0,max:5,d:'획득 범위 <b>+30%</b>',a:s=>s.magnet*=1.3},
 {id:'rgn',n:'약초 주머니',g:'leaf',c:K.green,r:0,max:5,d:'초당 체력 재생 <b>+0.1</b>',a:s=>s.regen+=.1},
 {id:'arm',n:'가죽 갑옷',g:'armor',c:K.brown,r:0,max:5,d:'방어력 <b>+1</b>',a:s=>s.armor+=1},
-{id:'xp',n:'호기심',g:'scroll',c:K.sand,r:0,max:5,d:'경험치 획득 <b>+8%</b>',a:s=>s.growth+=.08},
+{id:'xp',n:'호기심',g:'scroll',c:K.sand,r:0,max:5,d:'경험치 획득 <b>+4%</b>',a:s=>s.growth+=.04},
 {id:'rice',n:'병사의 주먹밥',g:'potion',c:K.sand,r:0,max:5,d:'최대 체력 <b>+10</b>, 재생 <b>+0.05</b>',a:s=>{s.maxHp+=10;s.regen+=.05}},
 {id:'brace',n:'무쇠 팔찌',g:'ring',c:K.grey,r:0,max:5,d:'넉백 <b>+20%</b>, 방어 <b>+0.5</b>',a:s=>{s.kbMult+=.2;s.armor+=.5}},
 {id:'hunter',n:'사냥꾼의 감',g:'target',c:K.tan,r:0,max:5,d:'치명타 <b>+3%</b>, 투사체 속도 <b>+5%</b>',a:s=>{s.crit+=.03;s.projSpd+=.05}},
@@ -527,7 +527,7 @@ const SKILLS=[
 {id:'sandal',n:'헤르메스의 샌들',g:'wings',c:K.lgrey,r:1,max:5,d:'이동 속도 <b>+10%</b>, 회피 <b>+2%</b>',a:s=>{s.speed*=1.1;s.dodge+=.02}},
 {id:'gale',n:'질풍',g:'boot',c:K.cyan,r:1,max:5,d:'이동 중일 때 피해 <b>+10%</b>',a:s=>s.moveDmg+=.1},
 {id:'still',n:'정신 집중',g:'eye',c:K.pink,r:1,max:5,d:'멈춰 있을 때 피해 <b>+25%</b>',a:s=>s.stillDmg+=.25},
-{id:'powder',n:'화약 주머니',g:'bomb',c:K.rust,r:1,max:5,d:'범위 <b>+5%</b>, 화상 확률 <b>+4%</b>',a:s=>{s.area+=.05;s.burn+=.04}},
+{id:'powder',n:'화약 주머니',g:'bomb',c:K.rust,r:1,max:5,d:'범위 <b>+5%</b>, 화상 확률 <b>+2%</b>',a:s=>{s.area+=.05;s.burn+=.02}},
 {id:'warcry',n:'투사의 함성',g:'fist',c:K.red,r:1,max:3,d:'처치할수록 잠시 공격 속도 상승 (중첩)',a:s=>s.frenzy+=1},
 {id:'thirst',n:'피의 갈증',g:'fang',c:K.dred,r:1,max:5,d:'적 처치 시 체력 <b>0.05</b> 회복',a:s=>s.killHeal+=.05},
 {id:'spin',n:'회전 가속',g:'saw',c:K.cyan,r:1,max:5,d:'회전·오라·광선 무기 <b>가동 시간 +15%</b>',a:s=>s.onTime+=.15},
@@ -536,14 +536,14 @@ const SKILLS=[
 {id:'amt',n:'분신술',g:'up',c:K.blue,r:2,max:2,d:'모든 무기 투사체/개수 <b>+1</b>',a:s=>s.amount+=1},
 {id:'prc',n:'관통의 룬',g:'arrow',c:K.blue,r:2,max:3,d:'투사체 관통 <b>+1</b>',a:s=>s.pierce+=1},
 {id:'cdmg',n:'급소 공략',g:'target',c:K.red,r:2,max:4,d:'치명타 피해 <b>+30%</b>',a:s=>s.critDmg+=.3},
-{id:'ign',n:'점화',g:'flame',c:K.orange,r:2,max:4,d:'모든 공격 <b>10%</b> 확률로 화상',a:s=>s.burn+=.1},
+{id:'ign',n:'점화',g:'flame',c:K.orange,r:2,max:4,d:'모든 공격 <b>5%</b> 확률로 화상',a:s=>s.burn+=.05},
 {id:'frz',n:'냉기 서림',g:'snow',c:K.cyan,r:2,max:4,d:'모든 공격 <b>7%</b> 확률로 빙결',a:s=>s.freeze+=.07},
 {id:'thorn',n:'가시 갑옷',g:'star',c:K.green,r:2,max:4,d:'피격 시 주변 적에게 <b>반사 피해</b>',a:s=>s.thorns+=25},
 {id:'shield',n:'수호 결계',g:'shield',c:K.cyan,r:2,max:3,d:'주기적으로 피해 1회 <b>무효화</b>',a:s=>s.shieldCd=s.shieldCd?s.shieldCd*.72:14},
 {id:'corpse',n:'시체 폭발',g:'burst',c:K.salmon,r:2,max:4,d:'적 처치 시 <b>12%</b> 확률로 폭발',a:s=>s.explodeOnDeath+=.12},
 {id:'echo',n:'메아리',g:'wave',c:K.pink,r:2,max:3,d:'모든 공격이 <b>10%</b> 확률로 한 번 더 발동',a:s=>s.echo+=.1},
 {id:'shatter',n:'빙쇄',g:'snow',c:K.blue,r:2,max:3,d:'빙결된 적에게 피해 <b>+40%</b>',a:s=>s.frozenDmg+=.4},
-{id:'stoke',n:'불꽃 증폭',g:'flame',c:K.red,r:2,max:3,d:'화상 피해 <b>+50%</b>',a:s=>s.burnDmg+=.5},
+{id:'stoke',n:'불꽃 증폭',g:'flame',c:K.red,r:2,max:3,d:'화상 피해 <b>+25%</b>',a:s=>s.burnDmg+=.25},
 {id:'slayer',n:'거인 사냥꾼',g:'target',c:K.gold,r:2,max:3,d:'보스·엘리트에게 피해 <b>+25%</b>',a:s=>s.bossDmg+=.25},
 {id:'revenge',n:'복수의 맹세',g:'skull',c:K.red,r:2,max:3,d:'피격 시 주변에 <b>충격파</b>',a:s=>s.revenge+=60},
 {id:'ghost',n:'유령 걸음',g:'wings',c:K.grey,r:2,max:3,d:'피격 후 무적 <b>+0.3초</b>, 회피 <b>+3%</b>',a:s=>{s.ghostStep+=.3;s.dodge+=.03}},
@@ -555,19 +555,19 @@ const SKILLS=[
 {id:'cbolt',n:'번개 각인',g:'bolt',c:K.yellow,r:3,max:3,d:'치명타 시 <b>25%</b> 확률로 낙뢰',a:s=>s.critBolt+=.25},
 {id:'warp',n:'시간 왜곡',g:'hourglass',c:K.pink,r:3,max:3,d:'모든 적 이동 속도 <b>-8%</b>',a:s=>s.slowAll+=.08},
 {id:'giant',n:'거인의 심장',g:'heart',c:K.dred,r:3,max:3,d:'최대 체력 <b>+40</b>, 범위 <b>+15%</b>',a:s=>{s.maxHp+=40;s.area+=.15}},
-{id:'sage',n:'현자의 돌',g:'gem',c:K.pink,r:3,max:3,d:'경험치 <b>+20%</b>, 행운 <b>+20%</b>',a:s=>{s.growth+=.2;s.luck+=.2}},
-{id:'rapid',n:'연사 장치',g:'saw',c:K.gold,r:3,max:3,d:'쿨다운 <b>-10%</b>, 투사체 속도 <b>+10%</b>',a:s=>{s.cdr+=.1;s.projSpd+=.1}},
+{id:'sage',n:'현자의 돌',g:'gem',c:K.pink,r:3,max:3,d:'경험치 <b>+10%</b>, 행운 <b>+20%</b>',a:s=>{s.growth+=.1;s.luck+=.2}},
+{id:'rapid',n:'연사 장치',g:'saw',c:K.gold,r:3,max:3,d:'쿨다운 <b>-5%</b>, 투사체 속도 <b>+10%</b>',a:s=>{s.cdr+=.05;s.projSpd+=.1}},
 {id:'vamp',n:'흡혈귀의 계약',g:'bat',c:K.dred,r:3,max:3,d:'흡혈 <b>+0.5%</b>, 최대 체력 <b>-10</b>',a:s=>{s.lifesteal+=.005;s.maxHp-=10}},
 {id:'peach',n:'도원결의',g:'heart',c:K.salmon,r:3,max:1,d:'유비·관우·장비의 맹세. 체력 <b>+30</b>, 재생 <b>+0.25</b>, 피해 <b>+10%</b>',a:s=>{s.maxHp+=30;s.regen+=.25;s.might+=.1}},
 {id:'tigers',n:'오호대장군',g:'crown',c:K.gold,r:3,max:1,d:'피해 <b>+15%</b>, 치명타 <b>+5%</b>, 관통 <b>+1</b>',a:s=>{s.might+=.15;s.crit+=.05;s.pierce+=1}},
 {id:'meng',n:'칠종칠금',g:'trap',c:K.green,r:3,max:2,d:'빙결 확률 <b>+5%</b>, 모든 적 감속 <b>+5%</b>',a:s=>{s.freeze+=.05;s.slowAll+=.05}},
-{id:'prom',n:'프로메테우스의 불씨',g:'flame',c:K.gold,r:3,max:1,d:'화상 <b>+15%</b>, 불타던 적이 죽으면 <b>불이 번진다</b>',a:s=>{s.burn+=.15;s.burnSpread=1}},
+{id:'prom',n:'프로메테우스의 불씨',g:'flame',c:K.gold,r:3,max:1,d:'화상 <b>+8%</b>, 불타던 적이 죽으면 <b>불이 번진다</b>',a:s=>{s.burn+=.08;s.burnSpread=1}},
 {id:'icarus',n:'이카로스의 날개',g:'wings',c:K.gold,r:3,max:1,d:'이동·투사체 속도 <b>+20%</b>, 최대 체력 <b>-15</b>',a:s=>{s.speed*=1.2;s.projSpd+=.2;s.maxHp-=15}},
 {id:'labors',n:'헤라클레스의 12과업',g:'fist',c:K.gold,r:3,max:1,d:'체력 <b>+20</b>, 최대 체력 100당 피해 <b>+15%</b>',a:s=>{s.maxHp+=20;s.hpDmg+=.15}},
 {id:'emptyfort',n:'공성계',g:'fan',c:K.sand,r:3,max:1,d:'15초마다 모든 경험치 흡수, 회피 <b>+5%</b>',a:s=>{s.magnetPulse=1;s.dodge+=.05}},
 // ── 전설 ──
 {id:'phoenix',n:'불사조의 깃털',g:'feather',c:K.orange,r:4,max:2,d:'사망 시 <b>부활</b> (전체 체력 + 화염 폭발)',a:s=>s.revive+=1},
-{id:'war',n:'전쟁신의 축복',g:'sword',c:K.red,r:4,max:2,d:'피해 <b>+25%</b>, 쿨다운 <b>-8%</b>',a:s=>{s.might+=.25;s.cdr+=.08}},
+{id:'war',n:'전쟁신의 축복',g:'sword',c:K.red,r:4,max:2,d:'피해 <b>+25%</b>, 쿨다운 <b>-4%</b>',a:s=>{s.might+=.25;s.cdr+=.04}},
 {id:'inf',n:'무한 탄창',g:'up',c:K.gold,r:4,max:1,d:'모든 무기 투사체/개수 <b>+2</b>',a:s=>s.amount+=2},
 {id:'grace',n:'천상의 가호',g:'wings',c:K.white,r:4,max:2,d:'체력 재생 <b>+0.4</b>, 방어력 <b>+3</b>',a:s=>{s.regen+=.4;s.armor+=3}},
 {id:'storm',n:'폭풍 소환사',g:'cloud',c:K.blue,r:4,max:3,d:'4초마다 주변 적 <b>3명</b>에게 낙뢰',a:s=>s.stormNova+=3},
@@ -581,16 +581,16 @@ const SKILLS=[
 {id:'rack',n:'무기 거치대',g:'shield',c:K.brown,r:4,max:1,d:'무기 슬롯 <b>+1</b> (최대 7개)',a:s=>s.extraSlot+=1},
 // ── 신화 ──
 {id:'god',n:'신격화',g:'crown',c:K.red,r:5,max:1,d:'피해·범위·투사체 속도 <b>+25%</b>, 이동·최대 체력 <b>×1.25</b>',a:s=>{s.might+=.25;s.area+=.25;s.speed*=1.25;s.maxHp*=1.25;s.projSpd+=.25}},
-{id:'chronos',n:'시간의 지배자',g:'hourglass',c:K.blue,r:5,max:1,d:'쿨다운 <b>-20%</b>, 모든 적 속도 <b>-15%</b>',a:s=>{s.cdr+=.2;s.slowAll+=.15}},
+{id:'chronos',n:'시간의 지배자',g:'hourglass',c:K.blue,r:5,max:1,d:'쿨다운 <b>-10%</b>, 모든 적 속도 <b>-15%</b>',a:s=>{s.cdr+=.1;s.slowAll+=.15}},
 {id:'eternal',n:'영겁의 갑주',g:'armor',c:K.gold,r:5,max:1,d:'받는 피해 <b>-40%</b>, 체력 재생 <b>+0.6</b>',a:s=>{s.dmgTaken*=.6;s.regen+=.6}},
 {id:'chaoscore',n:'혼돈의 핵',g:'burst',c:K.hot,r:5,max:1,d:'1.5초마다 화면 내 <b>무작위 대폭발</b>',a:s=>s.chaosCore+=1},
 {id:'evolve',n:'무한 진화',g:'spiral',c:K.green,r:5,max:1,d:'레벨업할 때마다 피해 <b>+4%</b> 영구 누적',a:s=>s.growthDmg+=.04},
 {id:'sing',n:'특이점',g:'hole',c:K.plum,r:5,max:1,d:'모든 무기 투사체 <b>+3</b>, 관통 <b>+2</b>',a:s=>{s.amount+=3;s.pierce+=2}},
-{id:'olympus',n:'올림포스의 왕좌',g:'crown',c:K.white,r:5,max:1,d:'피해 <b>+40%</b>, 범위 <b>+20%</b>, 쿨다운 <b>-10%</b>',a:s=>{s.might+=.4;s.area+=.2;s.cdr+=.1}},
+{id:'olympus',n:'올림포스의 왕좌',g:'crown',c:K.white,r:5,max:1,d:'피해 <b>+40%</b>, 범위 <b>+20%</b>, 쿨다운 <b>-5%</b>',a:s=>{s.might+=.4;s.area+=.2;s.cdr+=.05}},
 {id:'peerless',n:'천하무쌍',g:'halberd',c:K.red,r:5,max:1,d:'여포의 기백. 피해 <b>+60%</b>, 받는 피해 <b>+20%</b>',a:s=>{s.might+=.6;s.dmgTaken*=1.2}},
 {id:'styx',n:'명계의 계약',g:'skull',c:K.plum,r:5,max:1,d:'부활 <b>+1</b>, 처치 시 체력 <b>+0.2</b>, 흡혈 <b>+0.5%</b>',a:s=>{s.revive+=1;s.killHeal+=.2;s.lifesteal+=.005}},
 {id:'sisyphus',n:'시시포스의 바위',g:'rock',c:K.grey,r:5,max:1,d:'모든 공격이 <b>35%</b> 확률로 반복된다',a:s=>s.echo+=.35},
-{id:'wolong',n:'와룡의 지혜',g:'fan',c:K.blue,r:5,max:1,d:'선택지 <b>+1</b>, 리롤 <b>+5</b>, 행운 <b>+50%</b>, 쿨다운 <b>-10%</b>',a:s=>{s.extraChoice+=1;s.luck+=.5;s.cdr+=.1},p:()=>S.rerolls+=5},
+{id:'wolong',n:'와룡의 지혜',g:'fan',c:K.blue,r:5,max:1,d:'선택지 <b>+1</b>, 리롤 <b>+5</b>, 행운 <b>+50%</b>, 쿨다운 <b>-5%</b>',a:s=>{s.extraChoice+=1;s.luck+=.5;s.cdr+=.05},p:()=>S.rerolls+=5},
 ];
 const SKM={};SKILLS.forEach(s=>SKM[s.id]=s);
 
@@ -599,7 +599,7 @@ const BASE={maxHp:100,regen:0,armor:0,speed:170,might:1,area:1,cdr:0,projSpd:1,a
 
 const CHARS=[
  {n:'잿빛 기사 알도',col:K.gold,w:'whip',d:'최대 체력 +30, 방어력 +1.<br>단단하게 버티는 근접형.',b:s=>{s.maxHp+=30;s.armor+=1}},
- {n:'별빛 마녀 리세',col:K.pink,w:'spark',d:'쿨다운 -10%, 범위 +10%.<br>번개로 무리를 지진다.',b:s=>{s.cdr+=.1;s.area+=.1}},
+ {n:'별빛 마녀 리세',col:K.pink,w:'spark',d:'쿨다운 -6%, 범위 +10%.<br>번개로 무리를 지진다.',b:s=>{s.cdr+=.06;s.area+=.1}},
  {n:'그림자 사냥꾼 카엘',col:K.blue,w:'dagger',d:'이동 속도 +12%, 치명타 +8%.<br>빠르고 날카롭다.',b:s=>{s.speed*=1.12;s.crit+=.08}},
  {n:'불꽃 수도승 오른',col:K.orange,w:'torch',d:'체력 재생 +0.15, 피해 +10%.<br>불꽃 속에서 싸운다.',b:s=>{s.regen+=.15;s.might+=.1}},
  // ── 삼국지 ──
@@ -609,7 +609,7 @@ const CHARS=[
   lk:{skin:K.skin,armor:K.red,arm2:K.dred,cape:K.dred,head:'plume',hc:K.gold,hair:INK,wp:'halberd'}},
  {n:'조운 자룡',col:K.lgrey,w:'qinggang',price:1500,d:'상산의 백마장수. 이동 +12%, 회피 +6%.<br>청강검을 들고 시작.',b:s=>{s.speed*=1.12;s.dodge+=.06},
   lk:{skin:K.skin,armor:K.lgrey,arm2:K.grey,cape:K.white,head:'helmS',hc:K.lgrey,hair:INK,wp:'sword'}},
- {n:'제갈량 공명',col:K.cyan,w:'fan',price:1500,d:'와룡. 쿨다운 -12%, 행운 +20%.<br>깃털부채를 들고 시작.',b:s=>{s.cdr+=.12;s.luck+=.2},
+ {n:'제갈량 공명',col:K.cyan,w:'fan',price:1500,d:'와룡. 쿨다운 -7%, 행운 +20%.<br>깃털부채를 들고 시작.',b:s=>{s.cdr+=.07;s.luck+=.2},
   lk:{skin:K.skin,armor:K.lgrey,arm2:K.grey,cape:K.navy,head:'scholar',hc:INK,beard:INK,wp:'fan'}},
  // ── 신화 ──
  {n:'제천대성 손오공',col:K.gold,w:'ruyi',price:3500,d:'근두운을 탄 원숭이 왕. 이동 +15%, 회피 +8%.<br>여의봉을 들고 시작.',b:s=>{s.speed*=1.15;s.dodge+=.08},
@@ -653,9 +653,9 @@ const TALENTS=[
  {id:'arm',n:'두꺼운 갑주',g:'armor',c:'#c0cbdc',max:10,base:200,d:'레벨당 방어력 +0.5',a:(s,l)=>s.armor+=.5*l},
  {id:'rgn',n:'생명의 샘',g:'potion',c:'#63c74d',max:10,base:180,d:'레벨당 체력 재생 +0.03/s',a:(s,l)=>s.regen+=.03*l},
  {id:'spd',n:'바람의 발',g:'boot',c:'#2ce8f5',max:10,base:150,d:'레벨당 이동 속도 +3%',a:(s,l)=>s.speed*=1+.03*l},
- {id:'cd',n:'가속의 룬',g:'hourglass',c:'#0099db',max:10,base:250,d:'레벨당 쿨다운 -2%',a:(s,l)=>s.cdr+=.02*l},
+ {id:'cd',n:'가속의 룬',g:'hourglass',c:'#0099db',max:10,base:250,d:'레벨당 쿨다운 -1%',a:(s,l)=>s.cdr+=.01*l},
  {id:'area',n:'확장의 인장',g:'target',c:'#feae34',max:10,base:220,d:'레벨당 범위 +3%',a:(s,l)=>s.area+=.03*l},
- {id:'xp',n:'현자의 눈',g:'eye',c:'#63c74d',max:10,base:200,d:'레벨당 경험치 +4%',a:(s,l)=>s.growth+=.04*l},
+ {id:'xp',n:'현자의 눈',g:'eye',c:'#63c74d',max:10,base:200,d:'레벨당 경험치 +2%',a:(s,l)=>s.growth+=.02*l},
  {id:'mag',n:'끌림의 돌',g:'magnet',c:'#e43b44',max:10,base:120,d:'레벨당 자석 범위 +10%',a:(s,l)=>s.magnet*=1+.1*l},
  {id:'luck',n:'네잎 부적',g:'clover',c:'#63c74d',max:10,base:300,d:'레벨당 행운 +4%',a:(s,l)=>s.luck+=.04*l},
  {id:'crit',n:'급소 감각',g:'fang',c:'#f6757a',max:10,base:260,d:'레벨당 치명타 +1.5%',a:(s,l)=>s.crit+=.015*l},
@@ -887,7 +887,7 @@ function jingle(win){if(!AC||musicOff)return;const t=AC.currentTime+.05;const se
 /* ===================== STATE ===================== */
 let S=null,st=null,P=null,state='title',eid=0,wid=0,zid=0;
 let cam={x:0,y:0},titleT=0;
-const xpNeed=l=>Math.floor(5+l*7+Math.pow(l,1.55));
+const xpNeed=l=>Math.floor(8+l*12+l*l);
 const maxW=()=>6+(st?st.extraSlot:0);
 const maxS=()=>8;
 
@@ -944,7 +944,7 @@ function damage(e,amt,o={}){
  if(!o.noCrit&&Math.random()<st.crit){crit=true;d*=st.critDmg}
  e.hp-=d;e.flash=.07;S.dmgDealt+=d;
  if(o.kb&&!e.boss){const fx=o.fx!=null?o.fx:P.x,fy=o.fy!=null?o.fy:P.y;const dx=e.x-fx,dy=e.y-fy,l=Math.hypot(dx,dy)||1;const k=o.kb*st.kbMult*(e.elite?.25:e.D&&e.D.heavy?.5:1);e.kx+=dx/l*k;e.ky+=dy/l*k}
- const bc=(o.burn||0)+st.burn;if(bc>0&&!o.isBurn&&Math.random()<bc){e.burnT=3;e.burnD=Math.max(e.burnD,amt*.22+2)}
+ const bc=(o.burn||0)+st.burn;if(bc>0&&!o.isBurn&&Math.random()<Math.min(.5,bc)){e.burnT=2.5;e.burnD=Math.max(e.burnD,amt*.09+1)}
  const fc=(o.freeze||0)+st.freeze;if(fc>0&&Math.random()<fc){e.frz=e.boss?.5:1.6}
  if(o.curse){e.curseT=4;e.curseD=Math.max(e.curseD||0,amt*.3+3)}
  const ls=st.lifesteal+(o.ls||0);if(ls>0&&S.lsBud>0){const h=Math.min(d*ls,S.lsBud);S.lsBud-=h;heal(h)}
@@ -957,7 +957,7 @@ function damage(e,amt,o={}){
  return d}
 function kill(e){
  if(e.dead)return;e.dead=true;S.kills++;
- const m=S.gt/60;dropGem(e.x,e.y,Math.ceil(e.xp*(1+m*.1)));
+ const m=S.gt/60;dropGem(e.x,e.y,Math.ceil(e.xp*(1+m*.05)));
  burst(e.x,e.y,e.col,e.boss?60:e.elite?24:6,e.boss?500:200,e.boss?12:6,.45);
  if(e.r>14)decal(e.x,e.y,e.r*1.4);
  if(e.elite||e.boss)S.picks.push({x:e.x,y:e.y,type:'chest',t:0});
@@ -1002,7 +1002,7 @@ function hurtPlayer(dmg){
 
 /* ===================== WEAPONS ===================== */
 function WS(w,d){d=d||w.def;const L=w.lvl-1;const fr=st.frenzy?1/(1+S.frenzy*.012*st.frenzy):1;
- return{dmg:(d.dmg||0)*(1+.22*L),cd:Math.max(.08,(d.cd||1)*Math.pow(.93,L)*(1-Math.min(.75,st.cdr))*fr),count:(d.count||1)+Math.floor(L/3)+st.amount,size:(d.size||0)*st.area*(1+.06*L),speed:(d.speed||0)*st.projSpd,life:(d.life||1)*st.dur,pierce:(d.pierce||0)+st.pierce+Math.floor(L/4)}}
+ return{dmg:(d.dmg||0)*(1+.22*L),cd:Math.max(.15,(d.cd||1)*Math.pow(.93,L)*(1-Math.min(.45,st.cdr))*fr),count:(d.count||1)+Math.floor(L/3)+st.amount,size:(d.size||0)*st.area*(1+.06*L),speed:(d.speed||0)*st.projSpd,life:(d.life||1)*st.dur,pierce:(d.pierce||0)+st.pierce+Math.floor(L/4)}}
 const onTime=w=>w.def.on*st.dur*(1+st.onTime)*(1+.04*(w.lvl-1));
 const offTime=w=>Math.max(1,w.def.off*(1-Math.min(.5,st.cdr*.6))*Math.pow(.94,w.lvl-1)*(1-Math.min(.6,st.offCut)));
 function mkProj(w,s,a,o){const d=w.def;if(S.projs.length>900)return;S.projs.push(Object.assign({x:P.x,y:P.y,vx:Math.cos(a)*s.speed,vy:Math.sin(a)*s.speed,a,r:s.size||6,dmg:s.dmg,pierce:s.pierce,life:s.life,max:s.life,col:d.color,shape:d.shape||'orb',hit:new Set(),burn:d.burn||0,freeze:d.freeze||0,kb:d.kb!=null?d.kb:40,ls:d.ls||0,zap:d.zap,curse:d.curse,uid:w.uid,spin:Math.random()*TAU,aoe:0,ph:Math.random()*TAU},o||{}))}
@@ -1147,7 +1147,7 @@ function update(dt){
  const slowG=1-Math.min(.6,st.slowAll);
  for(const e of S.enemies){if(e.dead)continue;
   e.t+=dt;if(e.flash>0)e.flash-=dt;
-  if(e.burnT>0){e.burnT-=dt;e.burnAcc+=dt;if(e.burnAcc>=.33){e.burnAcc=0;damage(e,e.burnD,{noCrit:1,noFx:1,tcol:K.orange,noBolt:1,isBurn:1});if(Math.random()<.6)part(e.x+rnd(-6,6),e.y-e.r*.5,rnd(-10,10),-60,.45,5,K.orange,{drag:1})}if(e.dead)continue}
+  if(e.burnT>0){e.burnT-=dt;e.burnAcc+=dt;if(e.burnAcc>=.5){e.burnAcc=0;damage(e,e.burnD,{noCrit:1,noFx:1,tcol:K.orange,noBolt:1,isBurn:1});if(Math.random()<.6)part(e.x+rnd(-6,6),e.y-e.r*.5,rnd(-10,10),-60,.45,5,K.orange,{drag:1})}if(e.dead)continue}
   if(e.curseT>0){e.curseT-=dt;e.curseAcc=(e.curseAcc||0)+dt;if(e.curseAcc>=.5){e.curseAcc=0;damage(e,e.curseD,{noCrit:1,noFx:1,tcol:K.pink,noBolt:1});if(Math.random()<.3)spreadCurse(e,1)}if(e.dead)continue}
   let sp=e.spd*slowG;if(e.frz>0){e.frz-=dt;sp*=e.boss?.4:0}if(e.slowT>0){e.slowT-=dt;sp*=.55}
   const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1;let vx,vy;
@@ -1609,7 +1609,7 @@ function closeChest(){if(state!=='chest')return;state='play';show(null)}
 function buildHTML(){const ws=S.weapons.map(w=>{const R=RAR[w.def.r];return `<div class="it" style="--c:${R.c}"><img src="${iconURL(w.def.g,w.def.color)}"><div class="n"><small>${R.n} · ${TYPEN[w.def.type]}</small>${w.def.n}</div><div class="l">Lv ${w.lvl>=WMAX?'MAX':w.lvl}</div></div>`}).join('')||'<div>없음</div>';
  const ss=Object.keys(S.skills).map(id=>{const d=SKM[id],R=RAR[d.r];return `<div class="it" style="--c:${R.c}"><img src="${iconURL(d.g,d.c)}"><div class="n"><small>${R.n}</small>${d.n}</div><div class="l">${S.skills[id]}/${d.max}</div></div>`}).join('')||'<div>없음</div>';
  const p=v=>Math.round(v*100)+'%';
- const stt=[['피해',p(st.might)],['쿨다운',`-${Math.round(Math.min(.75,st.cdr)*100)}%`],['범위',p(st.area)],['투사체',`+${st.amount}`],['치명타',p(st.crit)],['치명 피해',p(st.critDmg)],['흡혈',(st.lifesteal*100).toFixed(1)+'%'],['방어',st.armor],['재생',st.regen.toFixed(1)+'/s'],['이동',Math.round(st.speed)],['행운',p(st.luck)],['회피',p(st.dodge)],['반복',p(st.echo)],['가동/휴식',`+${p(st.onTime)} / -${p(st.offCut)}`]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+ const stt=[['피해',p(st.might)],['쿨다운',`-${Math.round(Math.min(.45,st.cdr)*100)}%`],['범위',p(st.area)],['투사체',`+${st.amount}`],['치명타',p(st.crit)],['치명 피해',p(st.critDmg)],['흡혈',(st.lifesteal*100).toFixed(1)+'%'],['방어',st.armor],['재생',st.regen.toFixed(1)+'/s'],['이동',Math.round(st.speed)],['행운',p(st.luck)],['회피',p(st.dodge)],['반복',p(st.echo)],['가동/휴식',`+${p(st.onTime)} / -${p(st.offCut)}`]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
  return `<div class="panel"><h3>무기 ${S.weapons.length}/${maxW()}</h3>${ws}</div><div class="panel"><h3>스킬 ${Object.keys(S.skills).length}/${maxS()}</h3>${ss}<h3 style="margin-top:14px">능력치</h3><div class="stats">${stt}</div></div>`}
 function pauseGame(){if(state!=='play')return;state='pause';$('buildP').innerHTML=buildHTML();updToggles();show('pause')}
 function resume(){if(state!=='pause')return;state='play';show(null)}
